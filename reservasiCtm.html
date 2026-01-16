@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservasi PlayStation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="css/styles.css">
+    
+</head>
+<body>
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="beranda.html">Vamos Game</a>
+               
+            </div>
+        </nav>
+
+    <div class="container-fluid mt-4">
+        <form class="d-flex mb-3" role="search">
+            <input class="form-control me-2" type="search" placeholder="Cari hal yang kamu mau cari....." aria-label="Search">
+            <button class="btn btn-outline-primary" type="submit">CARI</button>
+        </form>
+
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="list-group">
+                    <a class="list-group-item list-group-item-action" href="beranda.html">Beranda</a>
+                    <a class="list-group-item list-group-item-action" href="UnitCtm.html">Unit</a>
+                    <a class="list-group-item list-group-item-action active" href="reservasiCtm.html">Reservasi</a>
+                    <a class="list-group-item list-group-item-action" href="profile.html">Profil</a>
+                </div>
+                <div id="unitStatusList" class="mt-3"></div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <section class="card p-3 form-section">
+                                    <h4 class="mb-3">Form Reservasi</h4>
+                                    <form id="reservationForm">
+                                <div class="mb-3">
+                                    <label for="unitNo" class="form-label">No Unit</label>
+                                    <select id="unitNo" class="form-select" required>
+                                        <option value="">Pilih nomor unit...</option>
+                                        <option>01</option>
+                                        <option>02</option>
+                                        <option>03</option>
+                                        <option>04</option>
+                                        <option>05</option>
+                                        <option>06</option>
+                                        <option>07</option>
+                                        <option>08</option>
+                                    </select>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label for="startDate" class="form-label">Tanggal Mulai</label>
+                                        <input id="startDate" name="startDate" class="form-control" type="date" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="endDate" class="form-label">Tanggal Selesai</label>
+                                        <input id="endDate" name="endDate" class="form-control" type="date" required>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label for="rentalType" class="form-label">Jenis Penyewaan</label>
+                                        <select id="rentalType" class="form-select" required>
+                                            <option value="">Pilih jenis...</option>
+                                            <option value="hourly">Per Jam</option>
+                                            <option value="daily">Per Hari</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="psType" class="form-label">Tipe PlayStation</label>
+                                        <select id="psType" class="form-select" required>
+                                            <option value="">Pilih PlayStation...</option>
+                                            <option value="ps3">PlayStation 3</option>
+                                            <option value="ps4">PlayStation 4</option>
+                                            <option value="ps5">PlayStation 5</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="options" class="form-label">Opsi Tambahan</label>
+                                    <textarea id="options" class="form-control" rows="3" placeholder="Contoh: extra controller, waktu tambahan, dsb..."></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="paymentProof" class="form-label">Upload Bukti Pembayaran</label>
+                                    <input id="paymentProof" class="form-control" type="file" accept="image/*" aria-describedby="uploadHelp">
+                                    <div id="uploadHelp" class="form-text">Unggah foto bukti transfer atau pembayaran (jpg, png).</div>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">Bayar & Submit</button>
+                                </div>
+                            </form>
+                            <div id="resMessage" class="mt-2"></div>
+                        </section>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <aside class="card p-3">
+                            <h5>Persyaratan</h5>
+                            <ul>
+                                <li>Identitas: Wajib menyerahkan KTP/SIM asli yang masih berlaku sebagai jaminan.</li>
+                                <li>Pembayaran: Melakukan pembayaran penuh atau deposit di muka.</li>
+                                <li>Kontak: Menyediakan data kontak dan alamat yang valid.</li>
+                                <li>Kerusakan/Kehilangan: Penyewa bertanggung jawab penuh atas segala kerusakan atau kehilangan unit dan aksesoris.</li>
+                                <li>Keterlambatan: Wajib mengembalikan tepat waktu. Keterlambatan tanpa konfirmasi dikenakan denda harian / per jam.</li>
+                                <li>Perpanjangan: Harus dikonfirmasi dan disetujui sebelum waktu pengembalian berakhir.</li>
+                            </ul>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Reservation submit handler: save reservation to localStorage and trigger realtime update
+        (function(){
+            const form = document.getElementById('reservationForm');
+            const resMessage = document.getElementById('resMessage');
+
+            function loadReservations(){ try{ return JSON.parse(localStorage.getItem('reservations')||'[]'); }catch(e){ return []; } }
+
+            function loadJSON(key, fallback){ try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback} }
+            function saveJSON(key,val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+            // Standardize unit status strings to Indonesian: 'tersedia' / 'tersewa'
+            function loadUnits(){ return loadJSON('units', [
+                {no:'01', psType:'ps3', status:'tersedia'},{no:'02', psType:'ps3', status:'tersedia'},{no:'03', psType:'ps3', status:'tersedia'},{no:'04', psType:'ps4', status:'tersedia'},{no:'05', psType:'ps4', status:'tersedia'},{no:'06', psType:'ps4', status:'tersedia'},{no:'07', psType:'ps5', status:'tersedia'},{no:'08', psType:'ps5', status:'tersedia'}
+            ]); }
+            function saveUnits(u){ saveJSON('units', u); localStorage.setItem('units_last_update', Date.now()); }
+
+            // populate unit select with available units (only 'tersedia' are selectable)
+            function populateUnitSelect(){
+                const sel = document.getElementById('unitNo'); sel.innerHTML = '<option value="">Pilih nomor unit...</option>';
+                const units = loadUnits();
+                units.forEach(u=>{ const opt = document.createElement('option'); opt.value = u.no; opt.innerText = u.no + ' - ' + u.psType.toUpperCase() + (u.status!=='tersedia' ? ' (TERSEWA)' : ''); if(u.status!=='tersedia') opt.disabled=true; sel.appendChild(opt); });
+            }
+
+            populateUnitSelect();
+
+            // render small unit status list in sidebar
+            function renderUnitStatusList(){
+                const units = loadUnits();
+                const container = document.getElementById('unitStatusList');
+                if(!container) return;
+                container.innerHTML = '';
+                const list = document.createElement('div');
+                units.forEach(u=>{
+                    const div = document.createElement('div');
+                    div.className = 'd-flex align-items-center justify-content-between mb-1 p-2 border rounded bg-white';
+                    const left = document.createElement('div'); left.textContent = u.no + ' - ' + u.psType.toUpperCase();
+                    const badge = document.createElement('span'); badge.className = 'badge ' + (u.status==='tersedia' ? 'bg-success' : 'bg-danger'); badge.textContent = (u.status==='tersedia' ? 'TERSEDIA' : 'TERSEWA');
+                    div.appendChild(left); div.appendChild(badge);
+                    list.appendChild(div);
+                });
+                container.appendChild(list);
+            }
+
+            renderUnitStatusList();
+
+            // update populate on storage changes
+            window.addEventListener('storage', function(e){ if(e.key && (e.key==='units' || e.key==='units_last_update' || e.key==='reservations_last_update')){ populateUnitSelect(); renderUnitStatusList(); } });
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                const unitNo = document.getElementById('unitNo').value;
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                const rentalType = document.getElementById('rentalType').value;
+                const psType = document.getElementById('psType').value;
+                const options = document.getElementById('options').value;
+                const paymentInput = document.getElementById('paymentProof');
+                const paymentFile = paymentInput && paymentInput.files && paymentInput.files[0] ? paymentInput.files[0].name : '';
+
+                if(!unitNo || !startDate || !endDate || !psType){
+                    resMessage.innerText = 'Lengkapi data terlebih dahulu.';
+                    resMessage.className = 'text-danger ';
+                    return;
+                }
+
+
+                // check unit availability using standardized statuses
+                const units = loadUnits();
+                const idx = units.findIndex(u=>u.no===unitNo);
+                if(idx===-1 || units[idx].status!=='tersedia'){
+                    resMessage.innerText = 'Unit tidak tersedia. Pilih unit lain.';
+                    resMessage.className = 'text-danger';
+                    populateUnitSelect();
+                    return;
+                }
+
+                const reservations = loadReservations();
+                const newRes = { id: Date.now(), unitNo, startDate, endDate, rentalType, psType, options, paymentFile };
+                reservations.push(newRes);
+                localStorage.setItem('reservations', JSON.stringify(reservations));
+
+                // mark unit as rented (set to 'tersewa')
+                units[idx].status = 'tersewa'; saveUnits(units);
+
+                // notify other pages
+                localStorage.setItem('reservations_last_update', Date.now());
+
+                resMessage.innerText = 'Reservasi berhasil disimpan.';
+                resMessage.className = 'text-success';
+                form.reset();
+                populateUnitSelect();
+            });
+        })();
+    </script>
+    <footer class="site-footer">
+        <div class="container d-flex align-items-center justify-content-between flex-wrap">
+            <div style="color:#333;font-size:14px;line-height:1.4">
+                <div><strong>Alamat:</strong> Ds. Sampora, Kec. Cilimus, Kabupaten Kuningan, Jawa Barat 45556</div>
+                <div><strong>Tel:</strong> (021) 123-4567 &nbsp;|&nbsp; <strong>WA:</strong> +62 812-3456-7890</div>
+                <div><strong>Email:</strong>  vamous@gmail.com</div>
+            </div>
+            <div class="text-muted small">© 2026 Rental PS</div>
+        </div>
+    </footer>
+</body>
+</html>

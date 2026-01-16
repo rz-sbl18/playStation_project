@@ -1,0 +1,139 @@
+/* Shared site styles */
+body{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #222;
+}
+
+/* Auth pages (login / daftar) background and centering */
+body.auth-page{
+    background: linear-gradient(180deg, rgba(7,16,40,0.45), rgba(8,24,37,0.25)), url('../bg.jpg') no-repeat center/cover fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+.auth-wrapper{ width:100%; max-width:520px; }
+
+/* Navbar tweaks: compact on smaller screens */
+.navbar{ transition: padding .2s ease, background-color .2s ease; }
+.navbar-brand{ font-weight:700; letter-spacing: .3px; }
+.navbar .nav-link{ color: #333; }
+.navbar .nav-link.active{ font-weight:600; color:#0d6efd; }
+
+
+/* Reduced padding on medium and small screens (navbar "shrinks") */
+@media (max-width: 991.98px){
+    .navbar{ padding: 0.35rem 0.6rem; }
+    .navbar-brand{ font-size: 1rem; }
+}
+
+/* Utility: main content spacing to avoid overlap with sticky navbar */
+.main-wrapper{ padding-top: 1rem; }
+
+.card, .list-group{ background: rgba(255,255,255,0.96); }
+
+/* Small helper for readable forms on background images */
+.form-card{ background: rgba(255,255,255,0.9); padding: 1rem; border-radius: 6px; }
+
+/* Landing page styles (scoped via body.landing) */
+body.landing{
+    background: linear-gradient(180deg, rgba(7,16,40,0.6), rgba(8,24,37,0.4)), url('../bg.jpg') no-repeat center/cover fixed;
+    color: #e6f0ff;
+}
+.landing .container{max-width:1100px;margin:48px auto;padding:28px}
+.landing .hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+.landing .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:16px;box-shadow:0 8px 40px rgba(2,6,23,0.6)}
+.landing h1{margin:0;font-size:28px;line-height:1.05}
+.landing p.lead{margin:10px 0 18px;color:var(--muted);font-size:15px}
+.landing .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.landing .btn{background:var(--accent);color:#072033;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.landing .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#cfe8ff}
+.landing .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.landing .feature{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;text-align:center}
+.landing .feature h4{margin:6px 0 4px;font-size:14px}
+.landing .feature p{margin:0;color:var(--muted);font-size:13px}
+.landing .hero-media{display:flex;justify-content:center}
+.landing .console-card{width:320px;height:200px;border-radius:12px;background:linear-gradient(135deg,#081826,#0e2540);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.landing .console-name{font-weight:800;color:#dff7ff}
+.landing footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+@media(min-width:840px){.landing .hero{grid-template-columns:1.05fr .9fr}.landing .features{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.landing .features{grid-template-columns:repeat(2,1fr)}}
+
+/* Styles extracted from individual pages (moved from inline <style> blocks) */
+
+/* daftar.html */
+:root{--card-bg: rgba(255,255,255,0.9);--accent:#2b7cff;--muted:#666}
+*{box-sizing:border-box;font-family:Segoe UI, Roboto, Arial, sans-serif}
+body{
+    /* note: daftar.html used a centered form layout; keep defaults but avoid overriding landing background */
+}
+h2{margin:0 0 14px;font-size:20px;text-align:center}
+.card.form-card{width:100%;background:var(--card-bg);border-radius:12px;padding:28px;box-shadow:0 6px 20px rgba(16,24,40,0.08);margin:12px auto}
+
+/* login card uses same spacing but a slightly different bg opacity */
+.card.login-card{width:100%;background:var(--card-bg-login);border-radius:12px;padding:28px;box-shadow:0 6px 20px rgba(16,24,40,0.06);margin:12px auto}
+form{display:flex;flex-direction:column;gap:12px}
+.form-row{display:flex;gap:12px}
+.form-group{display:flex;flex-direction:column}
+label{font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type="text"],input[type="email"],input[type="password"],input[type="tel"]{
+    padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;
+    transition:box-shadow .15s, border-color .15s
+}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 4px 18px rgba(43,124,255,0.12)}
+.note{font-size:13px;color:var(--muted);text-align:center}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+button[type="submit"]{background:var(--accent);color:#fff;border:none;padding:12px;border-radius:10px;font-weight:600;cursor:pointer}
+button[type="submit"]:hover{filter:brightness(.96)}
+.muted-row{font-size:14px;text-align:center;color:var(--muted)}
+a.login{color:var(--accent);font-weight:600;text-decoration:none}
+@media(min-width:600px){.form-row .form-group{flex:1}}
+
+/* login.html */
+:root{--card-bg-login: rgba(255,255,255,0.95);}
+/* reuse existing form-card/card rules; create a login-specific card style */
+.card.login-card{width:100%;max-width:520px;background:var(--card-bg-login);border-radius:12px;padding:28px;box-shadow:0 6px 20px rgba(16,24,40,0.06)}
+h2.login-title{margin:0 0 14px;font-size:20px;text-align:center}
+.actions .primary{background:var(--accent);color:#fff;border:none;padding:12px;border-radius:10px;font-weight:600;cursor:pointer}
+.actions .primary:hover{filter:brightness(.96)}
+a.link{color:var(--accent);font-weight:600;text-decoration:none}
+
+/* beranda, UnitCtm, Unit styles */
+.site-footer{background:#f8f9fa;border-top:1px solid #e9ecef;padding:18px 0;margin-top:28px}
+.site-footer .footer-info{color:#333;font-size:14px}
+.site-footer img{height:48px}
+.card-img-top.mx-auto { width: 150px; }
+
+/* reservasiCtm */
+.form-section { max-width: 800px; }
+
+/* profile.html */
+.profile-card {
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    background: #f8f9fb;
+}
+.profile-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.nav-left {
+    gap: 0.25rem;
+}
+.history-table thead {
+    background: #e9f7ff;
+}
+.small-muted {
+    color: #6c757d;
+}
+
+/* Minor helpers used by multiple pages */
+.text-muted.small-muted{color:#6c757d}
+

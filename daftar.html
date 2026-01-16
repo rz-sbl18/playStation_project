@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+    <div class="auth-wrapper">
+    <div class="card form-card">
+        <h2>Form Pendaftaran</h2>
+        <form id="daftarForm" onsubmit="return validateForm()" novalidate>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input id="nama" name="nama_lengkap" type="text" placeholder="Nama lengkap" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input id="email" name="email" type="email" placeholder="email@contoh.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp">No. WhatsApp</label>
+                    <input id="whatsapp" name="whatsapp" type="tel" placeholder="+62812xxxxxxxx">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Kata Sandi</label>
+                    <input id="password" name="password" type="password" placeholder="Minimal 6 karakter" required>
+                </div>
+                <div class="form-group">
+                    <label for="konfirmasi">Konfirmasi Kata Sandi</label>
+                    <input id="konfirmasi" name="konfirmasi" type="password" placeholder="Ketik ulang kata sandi" required>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Daftar</button>
+                <div class="muted-row">Sudah punya akun? <a class="login" href="login.html">Login</a></div>
+            </div>
+        </form>
+    </div>
+    </div>
+
+    <script>
+    function validateForm(){
+        var pw = document.getElementById('password').value.trim();
+        var conf = document.getElementById('konfirmasi').value.trim();
+        var waElem = document.getElementById('whatsapp');
+        var wa = waElem.value.replace(/\s+/g,'');
+
+        if(pw.length < 6){
+            alert('Kata sandi minimal 6 karakter');
+            document.getElementById('password').focus();
+            return false;
+        }
+        if(pw !== conf){
+            alert('Kata sandi dan konfirmasi tidak cocok');
+            document.getElementById('konfirmasi').focus();
+            return false;
+        }
+        // WhatsApp optional but if provided, validate digits (allow leading +)
+        if(wa){
+            if(!/^\+?\d{9,15}$/.test(wa)){
+                alert('Nomor WhatsApp harus berupa 9-15 digit, opsi "+" di depan diperbolehkan');
+                waElem.focus();
+                return false;
+            }
+        }
+        return true;
+    }
+    </script>
+    
+</body>
+</html>
+  

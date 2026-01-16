@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Paket Rental PlayStation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/styles.css">
+    
+</head>
+<body>
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="beranda.html">Vamos Game</a>
+                
+            </div>
+        </nav>
+
+    <div class="container-fluid mt-4">
+        <form class="d-flex mb-3" role="search">
+            <input class="form-control me-2" type="search" placeholder="Cari hal yang kamu mau cari....." aria-label="Search">
+            <button class="btn btn-outline-primary" type="submit">CARI</button>
+        </form>
+
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="list-group">
+                    <a class="list-group-item list-group-item-action" href="beranda.html">Beranda</a>
+                    <a class="list-group-item list-group-item-action active" href="UnitCtm.html">Unit</a>
+                    <a class="list-group-item list-group-item-action" href="reservasiCtm.html">Reservasi</a>
+                    <a class="list-group-item list-group-item-action" href="profile.html">Profil</a>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <h2 class="mb-3 text-center">PAKET</h2>
+
+                <div class="row g-3">
+                    <div class="col-sm-6 col-md-4">
+                        <div class="card text-center">
+                            <img src="fps3.png" class="card-img-top mx-auto mt-3" alt="PS3">
+                            <div class="card-body">
+                                <h5 class="card-title">01</h5>
+                                <p class="card-text">Sudah 2 stik PS, dan game digital.</p>
+                                <button class="btn btn-success">TERSEDIA</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4">
+                        <div class="card text-center">
+                            <img src="fps3.png" class="card-img-top mx-auto mt-3" alt="PS3">
+                            <div class="card-body">
+                                <h5 class="card-title">02</h5>
+                                <p class="card-text">Sudah 2 stik PS, dan game digital.</p>
+                                <button class="btn btn-success">TERSEDIA</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4">
+                        <div class="card text-center">
+                            <img src="fps3.png" class="card-img-top mx-auto mt-3" alt="PS3">
+                            <div class="card-body">
+                                <h5 class="card-title">03</h5>
+                                <p class="card-text">Sudah 2 stik PS, dan game digital.</p>
+                                <button class="btn btn-success">TERSEDIA</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4">
+                        <div class="card text-center">
+                            <img src="fps4.png" class="card-img-top mx-auto mt-3" alt="PS4">
+                            <div class="card-body">
+                                <h5 class="card-title">04</h5>
+                                <p class="card-text">Sudah 2 stik PS, dan game digital.</p>
+                                <button class="btn btn-danger">TERSEWA</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4">
+                        <div class="card text-center">
+                            <img src="fps4.png" class="card-img-top mx-auto mt-3" alt="PS4">
+                            <div class="card-body">
+                                <h5 class="card-title">05</h5>
+                                <p class="card-text">Sudah 2 stik PS, dan game digital.</p>
+                                <button class="btn btn-success">TERSEDIA</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4">
+                        <div class="card text-center">
+                            <img src="fps4.png" class="card-img-top mx-auto mt-3" alt="PS4">
+                            <div class="card-body">
+                                <h5 class="card-title">06</h5>
+                                <p class="card-text">Sudah 2 stik PS, dan game digital.</p>
+                                <button class="btn btn-success">TERSEDIA</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4">
+                        <div class="card text-center">
+                            <img src="ps5.png" class="card-img-top mx-auto mt-3" alt="PS5">
+                            <div class="card-body">
+                                <h5 class="card-title">07</h5>
+                                <p class="card-text">Sudah 2 stik PS, dan game digital.</p>
+                                <button class="btn btn-success">TERSEDIA</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4">
+                        <div class="card text-center">
+                            <img src="ps5.png" class="card-img-top mx-auto mt-3" alt="PS5">
+                            <div class="card-body">
+                                <h5 class="card-title">08</h5>
+                                <p class="card-text">Sudah 2 stik PS, dan game digital.</p>
+                                <button class="btn btn-success">TERSEDIA</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function(){
+            function loadJSON(key, fallback){ try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback} }
+            function loadUnits(){
+                const defaults = [
+                    {no:'01', psType:'ps3', status:'tersedia'},{no:'02', psType:'ps3', status:'tersedia'},{no:'03', psType:'ps3', status:'tersedia'},{no:'04', psType:'ps4', status:'tersedia'},{no:'05', psType:'ps4', status:'tersedia'},{no:'06', psType:'ps4', status:'tersedia'},{no:'07', psType:'ps5', status:'tersedia'},{no:'08', psType:'ps5', status:'tersedia'}
+                ];
+                const raw = loadJSON('units', defaults);
+                // normalize legacy/variant status strings to Indonesian canonical values
+                const normalized = raw.map(u=>{
+                    const copy = Object.assign({}, u);
+                    const s = (copy.status||'').toString().toLowerCase();
+                    if(s==='available') copy.status = 'tersedia';
+                    else if(s==='rented') copy.status = 'tersewa';
+                    else if(s!=='tersedia' && s!=='tersewa') copy.status = 'tersedia';
+                    return copy;
+                });
+                try{
+                    // persist normalization if it changed
+                    if(JSON.stringify(normalized) !== JSON.stringify(raw)){
+                        localStorage.setItem('units', JSON.stringify(normalized));
+                        localStorage.setItem('units_last_update', Date.now());
+                    }
+                }catch(e){}
+                return normalized;
+            }
+
+            function renderUnitStatuses(){
+                const units = loadUnits();
+                document.querySelectorAll('.card').forEach(card=>{
+                    const titleEl = card.querySelector('.card-title');
+                    if(!titleEl) return;
+                    const unitNo = titleEl.textContent.trim();
+                    const unit = units.find(u=>u.no===unitNo);
+
+                    // badge
+                    let badge = card.querySelector('.unit-badge');
+                    if(!badge){ badge = document.createElement('span'); badge.className = 'unit-badge badge ms-2'; titleEl.after(badge); }
+
+                    // status button inside card body only
+                    const btn = card.querySelector('.card-body .btn');
+
+                    const isAvailable = !unit || unit.status === 'tersedia';
+
+                    // normalize badge classes
+                    badge.classList.remove('bg-success','bg-danger');
+                    badge.classList.add(isAvailable ? 'bg-success' : 'bg-danger');
+                    badge.textContent = isAvailable ? 'TERSEDIA' : 'TERSEWA';
+
+                    if(btn){
+                        btn.classList.remove('btn-success','btn-danger');
+                        btn.classList.add(isAvailable ? 'btn-success' : 'btn-danger');
+                        btn.textContent = isAvailable ? 'TERSEDIA' : 'TERSEWA';
+                    }
+                });
+            }
+
+            // initial render
+            renderUnitStatuses();
+            // update when storage changes (only react to relevant keys)
+            window.addEventListener('storage', function(e){
+                if(!e.key) return;
+                if(e.key === 'units' || e.key === 'units_last_update' || e.key === 'reservations_last_update'){
+                    renderUnitStatuses();
+                }
+            });
+        })();
+    </script>
+    <footer class="site-footer">
+        <div class="container d-flex align-items-center justify-content-between flex-wrap">
+            <div style="color:#333;font-size:14px;line-height:1.4">
+                <div><strong>Alamat:</strong> Ds. Sampora, Kec. Cilimus, Kabupaten Kuningan, Jawa Barat 45556</div>
+                <div><strong>Tel:</strong> (021) 123-4567 &nbsp;|&nbsp; <strong>WA:</strong> +62 812-3456-7890</div>
+                <div><strong>Email:</strong> vamous@gmail.com</div>
+            </div>
+            <div class="text-muted small">© 2026 Rental PS</div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Form Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+    <div class="auth-wrapper">
+    <div class="card login-card">
+        <h2 class="login-title">FORM LOGIN</h2>
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input id="nama" name="nama_lengkap" type="text" placeholder="Nama lengkap" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input id="email" name="email" type="email" placeholder="email@contoh.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp">No. WhatsApp</label>
+                    <input id="whatsapp" name="whatsapp" type="tel" placeholder="+62812xxxxxxxx">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Kata Sandi</label>
+                <input id="password" name="password" type="password" placeholder="Minimal 6 karakter" required>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="primary" onclick="submitLogin()">MASUK</button>
+                <div class="muted-row">Belum punya akun? <a class="link" href="daftar.html">Daftar</a></div>
+            </div>
+        </form>
+    </div>
+    </div>
+
+    <script>
+    function submitLogin(){
+        var name = document.getElementById('nama').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var pw = document.getElementById('password').value.trim();
+        if(!name || !email){
+            alert('Silakan isi nama dan alamat email');
+            return;
+        }
+        if(pw.length < 6){
+            alert('Kata sandi minimal 6 karakter');
+            document.getElementById('password').focus();
+            return;
+        }
+        // Simulate login success by redirecting to beranda
+        window.location.href = 'beranda.html';
+    }
+    </script>
+</body>
+</html>
